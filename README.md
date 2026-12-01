@@ -2,15 +2,33 @@
 
 **An open vocabulary for computational expression.**
 
-![Visual preview of all 100 Primitives](preview.png)
+![Visual overview of all 100 Primitives](preview.png)
+
+[Explore Primitives](https://secondrealm.net/primitives) · [Download Dataset](https://github.com/secondrealm/primitives/releases/latest) · [Version History](CHANGELOG.md)
 
 ## About
 
-Primitives is an artistic exploration of human emotion through color and computational aesthetics, created by Second Realm. This repository provides machine-readable records of all 100 Primitives for creative experimentation, research, and development.
+Primitives is an artistic exploration of human emotion as a building block for computational expression.
 
-Explore [Primitives](https://secondrealm.net/primitives) or visit [Second Realm](https://secondrealm.net).
+The collection consists of 100 Primitives, each connecting an emotion to a color, sentiment, descriptive language, and a set of aesthetic parameters. Together, they form an open creative vocabulary that can be interpreted, combined, and reimagined.
+
+Created by [Second Realm](https://secondrealm.net), the collection is available as a machine-readable dataset for artists, designers, developers, and researchers.
+
+## Dataset Overview
+
+| Property | Details |
+| --- | --- |
+| Records | 100 |
+| Aesthetic parameters | 7 |
+| Data formats | JSON, CSV |
+| Image format | Embedded SVG |
+| Provenance | Ethereum |
+| License | MIT |
+| Initial dataset release | v1.0.0 |
 
 ## Dataset
+
+The dataset is available in multiple formats to support different creative and technical workflows.
 
 | File | Description |
 | --- | --- |
@@ -20,58 +38,111 @@ Explore [Primitives](https://secondrealm.net/primitives) or visit [Second Realm]
 | [`schema.json`](schema.json) | JSON Schema for data validation |
 | [`preview.png`](preview.png) | Visual overview of the collection |
 
+Versioned downloads are available through [GitHub Releases](https://github.com/secondrealm/primitives/releases).
+
+## Sample Primitive
+
+### Primitive #1 — Joy
+
+> I feel a profound sense of happiness and delight, often arising from a sense of fulfillment, connection, or appreciation of life’s moments, big or small.
+
+| Attribute | Value |
+| --- | --- |
+| Primitive ID | PRIM1 |
+| Emotion | Joy |
+| Palette | Creative Energy |
+| Color | Yellow |
+| HEX | #FFFF00 |
+| RGB | 255,255,0 |
+| Sentiment | Positive |
+| Generation | 1 |
+| Directionality | 9 |
+| Complexity | 2 |
+| Dynamism | 4 |
+| Texture | 1 |
+| Chaos | 1 |
+| Harmony | 9 |
+| Intensity | 7 |
+
+[View JSON record](primitives/1.json)
+
 ## Data Model
 
-Each JSON record has these top-level properties:
+Each Primitive is represented as a structured JSON record containing descriptive metadata, an embedded SVG image, and an array of attributes.
+
+### Record Properties
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `name` | String | Primitive name. |
-| `description` | String | Natural-language description. |
-| `image` | String | Embedded SVG image data URI. |
-| `external_url` | String | URL associated with the Primitive. |
-| `attributes` | Array of objects | Metadata attributes, each with a `trait_type` and `value`. |
+| `name` | String | Primitive name |
+| `description` | String | Natural-language description of the emotion |
+| `image` | String | Embedded SVG image data URI |
+| `external_url` | String | URL associated with the Primitive |
+| `attributes` | Array of objects | Emotional, visual, and aesthetic metadata |
 
-Attribute objects have a required `trait_type` and `value`. The optional `display_type` is a string; the dataset uses `"number"` for Generation.
+### Attributes
 
-| Attribute (`trait_type`) | Value type | Description |
+Each attribute object contains a required `trait_type` and `value`. An optional `display_type` property provides additional formatting information.
+
+| Attribute | Value Type | Description |
 | --- | --- | --- |
-| `Palette` | String | Palette name. |
-| `Emotion` | String | Emotion label. |
-| `Color` | String | Color name. |
-| `RGB` | String | RGB triplet. |
-| `HEX` | String | Hexadecimal color value. |
-| `Sentiment` | String | Sentiment label. |
-| `Generation` | Integer | Generation value. |
-| `Directionality` | Integer | Directionality parameter. |
-| `Complexity` | Integer | Complexity parameter. |
-| `Dynamism` | Integer | Dynamism parameter. |
-| `Texture` | Integer | Texture parameter. |
-| `Chaos` | Integer | Chaos parameter. |
-| `Harmony` | Integer | Harmony parameter. |
-| `Intensity` | Integer | Intensity parameter. |
-| `Primitive ID` | String | Primitive identifier; represented as `primitive_id` in the CSV. |
+| `Palette` | String | Associated color palette |
+| `Emotion` | String | Emotional state |
+| `Color` | String | Associated color name |
+| `RGB` | String | RGB color triplet |
+| `HEX` | String | Hexadecimal color value |
+| `Sentiment` | String | Emotional sentiment |
+| `Generation` | Integer | Primitive generation |
+| `Directionality` | Integer | Directionality parameter |
+| `Complexity` | Integer | Complexity parameter |
+| `Dynamism` | Integer | Dynamism parameter |
+| `Texture` | Integer | Texture parameter |
+| `Chaos` | Integer | Chaos parameter |
+| `Harmony` | Integer | Harmony parameter |
+| `Intensity` | Integer | Intensity parameter |
+| `Primitive ID` | String | Unique Primitive identifier |
+
+### Aesthetic Parameters
+
+The seven aesthetic parameters provide a numerical vocabulary for interpreting and expressing the visual qualities associated with each Primitive.
+
+These parameters can serve as inputs for creative systems, generative processes, and experimental visual compositions.
+
+Primitives is an artist-created interpretive dataset. Its associations between emotion, color, and aesthetic characteristics are intended for creative exploration rather than clinical or psychological measurement.
 
 ## Usage
 
-Retrieve an individual Primitive with cURL:
+The dataset is publicly accessible without authentication or an API key.
+
+### Retrieve an Individual Primitive
+
+Using cURL:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/secondrealm/primitives/main/primitives/1.json
 ```
 
-Retrieve the complete dataset with JavaScript:
+### Retrieve the Complete Dataset
+
+Using JavaScript:
 
 ```js
 const response = await fetch(
-  "https://raw.githubusercontent.com/secondrealm/primitives/main/primitives.json",
+  "https://raw.githubusercontent.com/secondrealm/primitives/main/primitives.json"
 );
-if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+if (!response.ok) {
+  throw new Error(`Request failed: ${response.status}`);
+}
+
 const primitives = await response.json();
+
 console.log(primitives.length);
 ```
 
-Load the CSV dataset with Python:
+### Load the CSV Dataset
+
+Using Python:
 
 ```python
 import csv
@@ -79,43 +150,78 @@ import io
 from urllib.request import urlopen
 
 url = "https://raw.githubusercontent.com/secondrealm/primitives/main/primitives.csv"
+
 with urlopen(url) as response:
-    rows = list(csv.DictReader(io.StringIO(response.read().decode("utf-8"))))
+    rows = list(
+        csv.DictReader(
+            io.StringIO(response.read().decode("utf-8"))
+        )
+    )
 
 print(len(rows))
 ```
 
 ## Creative Applications
 
-The dataset may support generative art, creative coding, computational aesthetics, emotion-driven design, data visualization, and artistic research.
+Primitives is an open creative resource that may be used for:
+
+- Generative art
+- Creative coding
+- Computational aesthetics
+- Emotion-driven design
+- Interactive experiences
+- Experimental AI applications
+- Data visualization
+- Artistic research
+
+The dataset is not tied to a particular programming language, framework, platform, or creative methodology.
+
+Artists, developers, designers, and researchers are encouraged to interpret, combine, and reimagine the Primitives through their own practices.
 
 ## Repository Structure
 
 ```text
-.
-├── CHANGELOG.md
-├── LICENSE
-├── README.md
-├── preview.png
+primitives/
 ├── primitives/
 │   ├── 1.json
 │   ├── 2.json
 │   ├── ...
 │   └── 100.json
-├── primitives.csv
 ├── primitives.json
-└── schema.json
+├── primitives.csv
+├── schema.json
+├── preview.png
+├── CHANGELOG.md
+├── README.md
+├── LICENSE
+└── .gitignore
 ```
 
 ## Provenance
 
-The canonical Primitives records exist on Ethereum. This repository provides an accessible copy.
+The canonical Primitives records exist on Ethereum. This repository provides an accessible, machine-readable copy of those records for creative exploration, research, and development.
 
-Contract: [`0xe7b532fac499447cfe87eb95607bc83b02505f11`](https://etherscan.io/address/0xe7b532fac499447cfe87eb95607bc83b02505f11).
+**Network:** Ethereum
+
+**Contract address:**
+
+`0xe7b532fac499447cfe87eb95607bc83b02505f11`
+
+[View contract on Etherscan](https://etherscan.io/address/0xe7b532fac499447cfe87eb95607bc83b02505f11)
 
 ## Version History
 
-See the [CHANGELOG](CHANGELOG.md).
+The dataset is maintained through versioned GitHub releases.
+
+- [Latest release](https://github.com/secondrealm/primitives/releases/latest)
+- [All releases](https://github.com/secondrealm/primitives/releases)
+- [Changelog](CHANGELOG.md)
+
+## Citation
+
+If you use Primitives in a creative project, publication, or research study, please consider citing the dataset.
+
+Second Realm. (2026). *Primitives: An open vocabulary for computational expression* (Version 1.0.0) [Dataset]. GitHub. https://github.com/secondrealm/primitives/releases/tag/v1.0.0
 
 ## License
 
@@ -123,4 +229,6 @@ Released under the [MIT License](LICENSE).
 
 ## Creator
 
-[Second Realm](https://secondrealm.net).
+Primitives was created by [Second Realm](https://secondrealm.net), an artist, researcher, and designer exploring network art, emerging technology, and digital culture.
+
+[Website](https://secondrealm.net) · [Primitives](https://secondrealm.net/primitives) · [GitHub](https://github.com/secondrealm)
