@@ -8,11 +8,13 @@
 
 ## About
 
-Primitives is an artistic exploration of human emotion as a building block for computational expression.
+Primitives (PRIM) is an immutable artistic framework and bespoke visual language created by Eric Rhodes (Second Realm).
 
-The collection consists of 100 Primitives, each connecting an emotion to a color, sentiment, descriptive language, and a set of aesthetic parameters. Together, they form an open creative vocabulary that can be interpreted, combined, and reimagined.
+Comprising 100 emotions across 18 color palettes, Primitives serves as the creative DNA of the artist's practice. The framework translates subjective human experiences into a structured visual system, connecting artworks through shared emotional, visual, and conceptual properties.
 
-Created by [Eric Rhodes (Second Realm)](https://secondrealm.net), the collection is available as a machine-readable dataset for artists, designers, developers, and researchers.
+Released on Ethereum in January 2025, Primitives also explores how the fundamental elements of artistic creation can be documented, connected, and preserved onchain.
+
+This repository makes the underlying dataset openly accessible to artists, designers, developers, and researchers for creative experimentation, computational expression, and artistic research.
 
 ## Dataset Overview
 
