@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Primitive record or dataset",
+  "description": "Validates either one Primitive record or an array of Primitive records.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/primitive"
+    },
+    {
+      "$ref": "#/$defs/primitiveArray"
+    }
+  ],
+  "$defs": {
+    "primitive": {
+      "title": "Primitive",
+      "description": "A single Primitive metadata record.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The human-readable name of the Primitive."
+        },
+        "description": {
+          "type": "string",
+          "description": "The natural-language description of the Primitive."
+        },
+        "image": {
+          "type": "string",
+          "description": "The image representation, stored in the records as an embedded SVG data URI."
+        },
+        "external_url": {
+          "type": "string",
+          "description": "The external URL associated with the Primitive."
+        },
+        "attributes": {
+          "type": "array",
+          "description": "The metadata attributes associated with the Primitive.",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "image",
+        "external_url",
+        "attributes"
+      ]
+    },
+    "primitiveArray": {
+      "title": "Primitive dataset",
+      "description": "An array of Primitive records.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/primitive"
+      }
+    },
+    "attribute": {
+      "title": "Primitive attribute",
+      "description": "An attribute with a recognized trait type and a string or integer value.",
+      "type": "object",
+      "properties": {
+        "trait_type": {
+          "type": "string",
+          "description": "The attribute category. The listed trait types are those observed in the records.",
+          "enum": [
+            "Palette",
+            "Emotion",
+            "Color",
+            "RGB",
+            "HEX",
+            "Sentiment",
+            "Generation",
+            "Directionality",
+            "Complexity",
+            "Dynamism",
+            "Texture",
+            "Chaos",
+            "Harmony",
+            "Intensity",
+            "Primitive ID"
+          ]
+        },
+        "value": {
+          "description": "The attribute value. Descriptive traits use strings; Generation and the numeric measures use integers.",
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "String value used for descriptive and identifier traits."
+            },
+            {
+              "type": "integer",
+              "description": "Integer value used for Generation and numeric measures."
+            }
+          ]
+        },
+        "display_type": {
+          "type": "string",
+          "description": "Optional display hint for an attribute; observed as number on Generation attributes.",
+          "enum": [
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "trait_type",
+        "value"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trait_type": {
+                "enum": [
+                  "Generation",
+                  "Directionality",
+                  "Complexity",
+                  "Dynamism",
+                  "Texture",
+                  "Chaos",
+                  "Harmony",
+                  "Intensity"
+                ]
+              }
+            },
+            "required": [
+              "trait_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trait_type": {
+                "enum": [
+                  "Palette",
+                  "Emotion",
+                  "Color",
+                  "RGB",
+                  "HEX",
+                  "Sentiment",
+                  "Primitive ID"
+                ]
+              }
+            },
+            "required": [
+              "trait_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trait_type": {
+                "const": "Palette"
+              }
+            },
+            "required": [
+              "trait_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "Between Selves",
+                  "Corroded Bonds",
+                  "Creative Energy",
+                  "Drowned Twilight",
+                  "Fading Trust",
+                  "Fortified Edges",
+                  "Friction & Flame",
+                  "Open Heart",
+                  "Playful Chaos",
+                  "Reflective Depth",
+                  "Scorched Echo",
+                  "Social Mirror",
+                  "Still Waters",
+                  "Summits & Shadows",
+                  "The Fragile Pulse",
+                  "Uncharted Mind",
+                  "Weathered Bloom",
+                  "Woven Time"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trait_type": {
+                "const": "Sentiment"
+              }
+            },
+            "required": [
+              "trait_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "enum": [
+                  "Negative",
+                  "Neutral/Mixed",
+                  "Positive"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
