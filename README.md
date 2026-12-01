@@ -12,7 +12,7 @@ Primitives is an artistic exploration of human emotion as a building block for c
 
 The collection consists of 100 Primitives, each connecting an emotion to a color, sentiment, descriptive language, and a set of aesthetic parameters. Together, they form an open creative vocabulary that can be interpreted, combined, and reimagined.
 
-Created by [Second Realm](https://secondrealm.net), the collection is available as a machine-readable dataset for artists, designers, developers, and researchers.
+Created by [Eric Rhodes (Second Realm)](https://secondrealm.net), the collection is available as a machine-readable dataset for artists, designers, developers, and researchers.
 
 ## Dataset Overview
 
@@ -221,7 +221,7 @@ The dataset is maintained through versioned GitHub releases.
 
 If you use Primitives in a creative project, publication, or research study, please consider citing the dataset.
 
-Second Realm. (2026). *Primitives: An open vocabulary for computational expression* (Version 1.0.0) [Dataset]. GitHub. https://github.com/secondrealm/primitives/releases/tag/v1.0.0
+Eric Rhodes (Second Realm). (2026). *Primitives: An open vocabulary for computational expression* (Version 1.0.0) [Dataset]. GitHub. https://github.com/secondrealm/primitives/releases/tag/v1.0.0
 
 ## License
 
@@ -229,6 +229,6 @@ Released under the [MIT License](LICENSE).
 
 ## Creator
 
-Primitives was created by [Second Realm](https://secondrealm.net), an artist, researcher, and designer exploring network art, emerging technology, and digital culture.
+Primitives was created by [Eric Rhodes (Second Realm)](https://secondrealm.net), an artist, researcher, and designer exploring network art, emerging technology, and digital culture.
 
 [Website](https://secondrealm.net) · [Primitives](https://secondrealm.net/primitives) · [GitHub](https://github.com/secondrealm)

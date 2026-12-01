@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Primitives: An open vocabulary for computational expression"
+type: dataset
+authors:
+  - name: "Eric Rhodes (Second Realm)"
+version: 1.0.0
+date-released: "2026-11-30"
+license: MIT
+repository-code: https://github.com/secondrealm/primitives
+url: https://secondrealm.net/primitives
+identifiers:
+  - type: url
+    value: https://github.com/secondrealm/primitives/releases/tag/v1.0.0
+    description: Version 1.0.0 release.
+abstract: "An open creative dataset of 100 human emotions expressed through color, sentiment, descriptive language, and aesthetic parameters. Created for creative experimentation, computational expression, and artistic research."
+keywords:
+  - Generative art
+  - Creative coding
+  - Computational aesthetics
+  - Human emotion
+  - Color theory
+  - Network art
+  - Open data
+  - Digital art
