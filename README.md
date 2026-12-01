@@ -1,5 +1,8 @@
 # Primitives
 
+[![Release](https://img.shields.io/github/v/release/secondrealm/primitives)](https://github.com/secondrealm/primitives/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **An open vocabulary for computational expression.**
 
 ![Visual overview of all 100 Primitives](preview.png)
