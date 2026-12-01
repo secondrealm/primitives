@@ -57,14 +57,14 @@ Attribute objects have a required `trait_type` and `value`. The optional `displa
 Retrieve an individual Primitive with cURL:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/secondrealm/primitives-api/main/primitives/1.json
+curl -fsSL https://raw.githubusercontent.com/secondrealm/primitives/main/primitives/1.json
 ```
 
 Retrieve the complete dataset with JavaScript:
 
 ```js
 const response = await fetch(
-  "https://raw.githubusercontent.com/secondrealm/primitives-api/main/primitives.json",
+  "https://raw.githubusercontent.com/secondrealm/primitives/main/primitives.json",
 );
 if (!response.ok) throw new Error(`Request failed: ${response.status}`);
 const primitives = await response.json();
@@ -78,7 +78,7 @@ import csv
 import io
 from urllib.request import urlopen
 
-url = "https://raw.githubusercontent.com/secondrealm/primitives-api/main/primitives.csv"
+url = "https://raw.githubusercontent.com/secondrealm/primitives/main/primitives.csv"
 with urlopen(url) as response:
     rows = list(csv.DictReader(io.StringIO(response.read().decode("utf-8"))))
 
