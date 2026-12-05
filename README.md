@@ -7,7 +7,7 @@
 
 ![Visual overview of all 100 Primitives](preview.png)
 
-[Explore Primitives](https://secondrealm.net/primitives) · [Download Dataset](https://github.com/secondrealm/primitives/releases/latest) · [Version History](CHANGELOG.md)
+[Explore Primitives](https://secondrealm.art/primitives) · [Download Dataset](https://github.com/secondrealm/primitives/releases/latest) · [Version History](CHANGELOG.md)
 
 ## About
 
@@ -234,6 +234,6 @@ Released under the [MIT License](LICENSE).
 
 ## Creator
 
-Primitives was created by [Eric Rhodes (Second Realm)](https://secondrealm.net), an artist, researcher, and designer exploring network art, emerging technology, and digital culture.
+Primitives was created by [Eric Rhodes (Second Realm)](https://secondrealm.art), an artist, researcher, and designer exploring network art, emerging technology, and digital culture.
 
-[Website](https://secondrealm.net) · [Primitives](https://secondrealm.net/primitives) · [GitHub](https://github.com/secondrealm)
+[Website](https://secondrealm.art) · [Primitives](https://secondrealm.art/primitives) · [GitHub](https://github.com/secondrealm)
